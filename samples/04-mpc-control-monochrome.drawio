@@ -1,0 +1,74 @@
+<mxfile host="ieee-drawio-agent" modified="2026-12-07T09:36:12.742Z" agent="IEEE-Drawio-Agent/1.0" version="24.7.17" type="device">
+  <diagram id="ieee-system-model" name="Closed-Loop Model Predictive Control (MPC) System">
+    <mxGraphModel dx="1058" dy="420" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1058" pageHeight="420" math="1" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_g_ctrl" value="Predictive Controller" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#F7F7F7;strokeColor=#333333;strokeWidth=1.1;dashed=1;dashPattern=6 4;fontFamily=Times New Roman;fontSize=11;fontStyle=1;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="609" y="63" width="346" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="c_g_plant" value="Physical Plant &amp; Sensing" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FAFAFA;strokeColor=#555555;strokeWidth=1.1;dashed=1;dashPattern=6 4;fontFamily=Times New Roman;fontSize=11;fontStyle=1;fontColor=#222222;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="43" y="122" width="379" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ref" value="&lt;div style=&quot;line-height:1.2;text-align:center;&quot;&gt;&lt;span style=&quot;font-size:10.5pt;&quot;&gt;Reference Trajectory&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:9pt;color:#333333;font-style:italic;&quot;&gt;$$r(k)$$&lt;/span&gt;&lt;/div&gt;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=14;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10.5;fontColor=#000000;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="280" y="20" width="172" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sum" value="&lt;div style=&quot;line-height:1.15;text-align:center;&quot;&gt;&lt;span style=&quot;font-size:10.5pt;&quot;&gt;Error&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:9pt;color:#333333;font-style:italic;&quot;&gt;$$e(k)$$&lt;/span&gt;&lt;/div&gt;" style="shape=mxgraph.flowchart.or;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10.5;fontColor=#000000;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=4;" vertex="1" parent="c_g_ctrl">
+          <mxGeometry x="20" y="36" width="38" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mpc" value="&lt;div style=&quot;line-height:1.2;text-align:center;&quot;&gt;&lt;span style=&quot;font-size:10.5pt;font-weight:600;&quot;&gt;MPC Optimizer&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:9pt;color:#333333;font-style:italic;&quot;&gt;$$\min_u J(x, u)$$&lt;/span&gt;&lt;/div&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;size=14;fillColor=#EAEAEA;strokeColor=#000000;strokeWidth=1.7;fontFamily=Times New Roman;fontSize=10.5;fontColor=#000000;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="c_g_ctrl">
+          <mxGeometry x="190" y="45" width="136" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c_plant" value="&lt;div style=&quot;line-height:1.2;text-align:center;&quot;&gt;&lt;span style=&quot;font-size:10.5pt;&quot;&gt;Nonlinear Plant&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:9pt;color:#333333;font-style:italic;&quot;&gt;$$\dot{x} = f(x, u)$$&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#222222;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10.5;fontColor=#000000;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="c_g_plant">
+          <mxGeometry x="20" y="68" width="136" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c_sensor" value="&lt;div style=&quot;line-height:1.15;text-align:center;&quot;&gt;&lt;span style=&quot;font-size:10.5pt;&quot;&gt;State Observer / EKF&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:9pt;color:#333333;font-style:italic;&quot;&gt;$$\hat{x}(k)$$&lt;/span&gt;&lt;/div&gt;" style="shape=mxgraph.electrical.abstract.filter;html=1;pointerEvents=1;aspect=fixed;fillColor=#F8F8F8;strokeColor=#666666;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;verticalLabelPosition=bottom;verticalAlign=top;align=center;spacingTop=4;" vertex="1" parent="c_g_plant">
+          <mxGeometry x="303" y="36" width="56" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c_out_y" value="&lt;div style=&quot;line-height:1.2;text-align:center;&quot;&gt;&lt;span style=&quot;font-size:10.5pt;&quot;&gt;System Output&lt;/span&gt;&lt;br/&gt;&lt;span style=&quot;font-size:9pt;color:#333333;font-style:italic;&quot;&gt;$$y(k)$$&lt;/span&gt;&lt;/div&gt;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=14;fillColor=#DCDCDC;strokeColor=#000000;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=10.5;fontColor=#000000;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="579" y="241" width="132" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c_edge_e1" value="&lt;span style=&quot;font-style:italic;&quot;&gt;$$+$$&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Times New Roman;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;labelBorderColor=none;strokeWidth=1.25;strokeColor=#000000;endArrow=classic;endFill=1;endSize=6;" edge="1" parent="1" source="c_ref" target="c_sum">
+          <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="558" y="50" />
+            <mxPoint x="558" y="125" />
+          </Array>
+        </mxGeometry>
+        </mxCell>
+        <mxCell id="c_edge_e2" value="&lt;span style=&quot;font-style:italic;&quot;&gt;$$e(k)$$&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Times New Roman;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;labelBorderColor=none;strokeWidth=1.25;strokeColor=#000000;endArrow=classic;endFill=1;endSize=6;" edge="1" parent="1" source="c_sum" target="c_mpc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_edge_e3" value="&lt;span style=&quot;font-style:italic;&quot;&gt;$$u^*(k)$$&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Times New Roman;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;labelBorderColor=none;strokeWidth=1.25;strokeColor=#000000;endArrow=classic;endFill=1;endSize=6;" edge="1" parent="1" source="c_mpc" target="c_plant">
+          <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="978" y="138" />
+            <mxPoint x="978" y="319" />
+            <mxPoint x="20" y="319" />
+            <mxPoint x="20" y="220" />
+          </Array>
+        </mxGeometry>
+        </mxCell>
+        <mxCell id="c_edge_e4" value="&lt;span style=&quot;font-style:italic;&quot;&gt;$$y(k)$$&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Times New Roman;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;labelBorderColor=none;strokeWidth=1.25;strokeColor=#000000;endArrow=classic;endFill=1;endSize=6;" edge="1" parent="1" source="c_plant" target="c_out_y">
+          <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="209" y="230" />
+            <mxPoint x="209" y="271" />
+          </Array>
+        </mxGeometry>
+        </mxCell>
+        <mxCell id="c_edge_e5" value="&lt;span style=&quot;font-style:italic;&quot;&gt;Noisy Meas.&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Times New Roman;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;labelBorderColor=none;strokeWidth=1.25;strokeColor=#000000;endArrow=classic;endFill=1;endSize=6;" edge="1" parent="1" source="c_plant" target="c_sensor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_edge_e6" value="&lt;span style=&quot;font-style:italic;&quot;&gt;Feedback $$-\hat{x}(k)$$&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=Times New Roman;fontSize=9.5;fontColor=#111827;labelBackgroundColor=#FFFFFF;labelBorderColor=none;strokeWidth=1.25;strokeColor=#333333;dashed=1;dashPattern=5 4;endArrow=open;endFill=0;endSize=7;" edge="1" parent="1" source="c_sensor" target="c_sum">
+          <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="473" y="210" />
+            <mxPoint x="473" y="151" />
+          </Array>
+        </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
