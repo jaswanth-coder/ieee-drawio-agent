@@ -2,7 +2,12 @@ import express from "express";
 import cors from "cors";
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
+
+const execFileAsync = promisify(execFile);
 import { ICON_CATALOG, searchIcons } from "../core/icons.js";
 import { IEEE_THEMES } from "../core/themes.js";
 import { compileSceneToDrawioXml, CoordinateSceneSchema } from "../core/scene.js";
@@ -11,6 +16,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../..");
 const STUDIO_PUBLIC_DIR = path.resolve(REPO_ROOT, "studio");
 const DIAGRAMS_DIR = path.resolve(REPO_ROOT, "diagrams");
+const SHOWCASE_DIR = path.resolve(REPO_ROOT, "showcase");
 const WORKSPACE_DRAWIO_PATH = path.resolve(DIAGRAMS_DIR, "workspace.drawio");
 const PREVIEW_PNG_PATH = path.resolve(DIAGRAMS_DIR, "preview.png");
 
@@ -264,6 +270,80 @@ export function createApp() {
     const buf = Buffer.from(clean, "base64");
     fs.writeFileSync(PREVIEW_PNG_PATH, buf);
     res.json({ ok: true, filePath: PREVIEW_PNG_PATH, bytes: buf.length });
+  });
+
+  // Trigger open browser tab to export crisp vector SVG -> PDF into showcase/<slug>.pdf
+  app.post("/api/workspace/request-showcase", (req, res) => {
+    const slug = String(req.body?.slug || "diagram").replace(/[^a-zA-Z0-9_-]/g, "");
+    const payload = JSON.stringify({ type: "export-showcase", slug });
+    for (const client of sseClients) {
+      client.write(`data: ${payload}\n\n`);
+    }
+    res.json({ ok: true, slug, notifiedClients: sseClients.size });
+  });
+
+  // Receive exported SVG from draw.io and render crisp exact-size vector PDF via headless Chrome
+  app.post("/api/workspace/showcase-svg", async (req, res) => {
+    try {
+      const slug = String(req.body?.slug || "diagram").replace(/[^a-zA-Z0-9_-]/g, "");
+      const svgData = typeof req.body?.svgData === "string" ? req.body.svgData : "";
+      if (!svgData) {
+        res.status(400).json({ error: "Missing svgData" });
+        return;
+      }
+
+      let svgXml = svgData;
+      if (svgData.startsWith("data:image/svg+xml;base64,")) {
+        svgXml = Buffer.from(svgData.slice("data:image/svg+xml;base64,".length), "base64").toString("utf8");
+      } else if (svgData.startsWith("data:image/svg+xml,")) {
+        svgXml = decodeURIComponent(svgData.slice("data:image/svg+xml,".length));
+      }
+
+      fs.mkdirSync(SHOWCASE_DIR, { recursive: true });
+      const svgPath = path.resolve(SHOWCASE_DIR, `${slug}.svg`);
+      const pdfPath = path.resolve(SHOWCASE_DIR, `${slug}.pdf`);
+      fs.writeFileSync(svgPath, svgXml, "utf8");
+
+      // Parse SVG width/height for exact zero-margin PDF page dimensions
+      const wMatch = svgXml.match(/\bwidth="([0-9.]+)(?:px)?"/);
+      const hMatch = svgXml.match(/\bheight="([0-9.]+)(?:px)?"/);
+      const vbMatch = svgXml.match(/\bviewBox="[0-9.\-]+\s+[0-9.\-]+\s+([0-9.]+)\s+([0-9.]+)"/);
+      const width = Math.ceil(Number(wMatch?.[1] || vbMatch?.[1] || 1160));
+      const height = Math.ceil(Number(hMatch?.[1] || vbMatch?.[2] || 680));
+
+      const html = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @page { size: ${width}px ${height}px; margin: 0; }
+  html, body { margin: 0; padding: 0; width: ${width}px; height: ${height}px; background: #ffffff; overflow: hidden; }
+  svg { display: block; width: ${width}px; height: ${height}px; }
+</style>
+</head>
+<body>${svgXml}</body>
+</html>`;
+      const tmpHtml = path.join(os.tmpdir(), `drawio-export-${slug}-${Date.now()}.html`);
+      fs.writeFileSync(tmpHtml, html, "utf8");
+
+      try {
+        await execFileAsync("google-chrome", [
+          "--headless=new",
+          "--disable-gpu",
+          "--no-sandbox",
+          "--no-pdf-header-footer",
+          `--print-to-pdf=${pdfPath}`,
+          `file://${tmpHtml}`,
+        ]);
+      } finally {
+        fs.rmSync(tmpHtml, { force: true });
+      }
+
+      res.json({ ok: true, svgPath, pdfPath, width, height });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      res.status(500).json({ error: message });
+    }
   });
 
   // SSE stream for real-time canvas reload

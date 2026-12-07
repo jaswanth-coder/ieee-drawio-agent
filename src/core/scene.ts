@@ -208,10 +208,12 @@ export function compileSceneToDrawioXml(input: CoordinateSceneInput): string {
             : node.labelPlacement === "top"
               ? ["labelPosition=center", "verticalLabelPosition=top", "align=center", "verticalAlign=bottom", "spacingBottom=6"]
               : ["labelPosition=center", "verticalLabelPosition=bottom", "align=center", "verticalAlign=top", "spacingTop=6"];
+      const isCiscoIcon = iconEntry.baseStyle.includes("mxgraph.cisco.");
+      const iconFillColor = node.fill ?? (iconEntry.fillDriven ? swatch.iconFill : swatch.fill);
       style = [
         iconEntry.baseStyle,
-        `fillColor=${node.fill ?? swatch.iconFill}`,
-        `strokeColor=${stroke}`,
+        `fillColor=${iconFillColor}`,
+        `strokeColor=${node.stroke ?? (isCiscoIcon ? "#FFFFFF" : stroke)}`,
         `strokeWidth=${sw}`,
         `fontFamily=${theme.fontFamily}`,
         `fontSize=${fs}`,
@@ -328,16 +330,19 @@ export function compileSceneToDrawioXml(input: CoordinateSceneInput): string {
           ? "edgeStyle=orthogonalEdgeStyle;curved=1"
           : "edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto";
 
+    const arrowStrokeWidth = arrow.strokeWidth ?? Math.max(1.6, theme.edgeStrokeWidth);
+    const arrowHeadSize = arrowStrokeWidth >= 1.8 ? 8 : 7;
+
     const styleParts = [
       routingStyle,
       "html=1",
       `strokeColor=${color}`,
-      `strokeWidth=${arrow.strokeWidth ?? theme.edgeStrokeWidth}`,
-      dashed ? "dashed=1;dashPattern=6 3" : "",
+      `strokeWidth=${arrowStrokeWidth}`,
+      dashed ? "dashed=1;dashPattern=6 4" : "",
       `endArrow=${endArrow}`,
-      endArrow !== "none" ? "endFill=1;endSize=6" : "",
+      endArrow !== "none" ? `endFill=1;endSize=${arrowHeadSize}` : "",
       `startArrow=${startArrow}`,
-      startArrow !== "none" ? "startFill=1;startSize=6" : "",
+      startArrow !== "none" ? `startFill=1;startSize=${arrowHeadSize}` : "",
       `fontFamily=${theme.fontFamily}`,
       `fontSize=${arrow.fontSize ?? theme.edgeFontSize}`,
       `fontColor=${color}`,

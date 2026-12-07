@@ -2,12 +2,14 @@ const drawioFrame = document.getElementById("drawioFrame");
 const syncPill = document.getElementById("syncPill");
 const reloadBtn = document.getElementById("reloadBtn");
 const snapshotBtn = document.getElementById("snapshotBtn");
+const pdfBtn = document.getElementById("pdfBtn");
 const downloadBtn = document.getElementById("downloadBtn");
 const saveBtn = document.getElementById("saveBtn");
 
 let drawioReady = false;
 let currentXml = "";
 let autosaveTimer = null;
+let pendingShowcaseSlug = new URLSearchParams(window.location.search).get("autoExport");
 
 function setStatus(text, tone = "ok") {
   syncPill.textContent = text;
@@ -50,6 +52,16 @@ async function fetchWorkspaceAndLoad() {
     if (!data.ok || !data.xml) throw new Error(data.error || "Failed to load workspace");
     loadXmlIntoCanvas(data.xml);
     setStatus("Live Synced", "ok");
+    if (pendingShowcaseSlug) {
+      setTimeout(() => {
+        postToDrawio({
+          action: "export",
+          format: "xmlsvg",
+          border: 16,
+          background: "#ffffff",
+        });
+      }, 1500);
+    }
   } catch (err) {
     setStatus(`Load failed: ${err.message}`, "err");
   }
@@ -70,6 +82,24 @@ async function saveXmlToDisk(xml) {
     setStatus("Saved to disk", "ok");
   } catch (err) {
     setStatus(`Save error: ${err.message}`, "err");
+  }
+}
+
+async function uploadShowcaseSvg(slug, svgData) {
+  setStatus(`Exporting ${slug}.pdf…`, "busy");
+  try {
+    const res = await fetch("/api/workspace/showcase-svg", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug, svgData }),
+    });
+    if (res.ok) {
+      setStatus(`Saved ${slug}.pdf`, "ok");
+    } else {
+      setStatus("PDF export failed", "err");
+    }
+  } catch {
+    setStatus("PDF export failed", "err");
   }
 }
 
@@ -142,6 +172,12 @@ window.addEventListener("message", (event) => {
   }
 
   if (msg.event === "export") {
+    if (msg.data && typeof msg.data === "string" && msg.data.startsWith("data:image/svg+xml")) {
+      const slug = pendingShowcaseSlug || "workspace";
+      pendingShowcaseSlug = null;
+      uploadShowcaseSvg(slug, msg.data);
+      return;
+    }
     if (msg.data && typeof msg.data === "string" && msg.data.startsWith("data:image/png")) {
       uploadSnapshotPng(msg.data);
     }
@@ -157,6 +193,15 @@ function connectLiveEvents() {
       if (msg.type === "workspace-updated" && msg.xml && msg.xml !== currentXml) {
         loadXmlIntoCanvas(msg.xml);
         setStatus("Updated from AI / Disk", "ok");
+      } else if (msg.type === "export-showcase" && msg.slug && drawioReady) {
+        pendingShowcaseSlug = msg.slug;
+        setStatus(`Exporting ${msg.slug}.pdf…`, "busy");
+        postToDrawio({
+          action: "export",
+          format: "xmlsvg",
+          border: 16,
+          background: "#ffffff",
+        });
       }
     } catch {
       // ignore malformed event
@@ -186,6 +231,20 @@ saveBtn.addEventListener("click", () => {
 
 snapshotBtn.addEventListener("click", () => {
   requestPngSnapshot();
+});
+
+pdfBtn.addEventListener("click", () => {
+  if (!drawioReady) return;
+  const slug = prompt("Save vector PDF to showcase/<name>.pdf:", "diagram") || "";
+  if (!slug.trim()) return;
+  pendingShowcaseSlug = slug.trim();
+  setStatus(`Exporting ${pendingShowcaseSlug}.pdf…`, "busy");
+  postToDrawio({
+    action: "export",
+    format: "xmlsvg",
+    border: 16,
+    background: "#ffffff",
+  });
 });
 
 downloadBtn.addEventListener("click", () => {

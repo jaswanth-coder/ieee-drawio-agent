@@ -1,115 +1,123 @@
-<mxfile host="embed.diagrams.net">
-  <diagram name="Page-1" id="eibyw_BYs5jaayn8svsL">
-    <mxGraphModel dx="1348" dy="717" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="680" background="#FFFFFF" math="1" shadow="0">
+<mxfile host="app.diagrams.net" agent="ieee-drawio-coordinate-engine" version="24.7.0">
+  <diagram id="scene-1" name="OFDM Baseband Transmitter–Channel–Receiver Chain">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="635" math="1" shadow="0" background="#FFFFFF">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="grp_ds" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#6B7280;strokeWidth=1.15;dashed=0;;fontFamily=Times New Roman;fontSize=14;fontStyle=1;fontColor=#111827;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;spacingRight=10" value="Distribution System (DS) — Wired Backbone (IEEE 802.3)" vertex="1">
-          <mxGeometry height="140" width="1020" x="50" y="30" as="geometry" />
+        <mxCell id="grp_tx" value="OFDM Baseband Transmitter" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F5F8FC;strokeColor=#5B84B1;strokeWidth=1.15;dashed=1;dashPattern=6 4;;fontFamily=Times New Roman;fontSize=14.5;fontStyle=1;fontColor=#111827;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;spacingRight=10" vertex="1" parent="1">
+          <mxGeometry x="40" y="45" width="880" height="205" as="geometry" />
         </mxCell>
-        <mxCell id="grp_ess" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#9CA3AF;strokeWidth=1.15;dashed=1;dashPattern=6 4;;fontFamily=Times New Roman;fontSize=14;fontStyle=1;fontColor=#1F2937;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;spacingRight=10" value="Extended Service Set (ESS) — Shared SSID" vertex="1">
-          <mxGeometry height="395" width="1040" x="30" y="220" as="geometry" />
+        <mxCell id="grp_ch" value="Wireless Channel &amp; AWGN" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFFBF5;strokeColor=#D97706;strokeWidth=1.15;dashed=1;dashPattern=6 4;;fontFamily=Times New Roman;fontSize=14.5;fontStyle=1;fontColor=#111827;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;spacingRight=10" vertex="1" parent="1">
+          <mxGeometry x="975" y="45" width="285" height="470" as="geometry" />
         </mxCell>
-        <mxCell id="grp_bss1" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F5F8FC;strokeColor=#5B84B1;strokeWidth=1.15;dashed=1;dashPattern=6 4;;fontFamily=Times New Roman;fontSize=13.5;fontStyle=1;fontColor=#111827;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;spacingRight=10" value="Basic Service Set 1 (BSS 1) · BSSID₁" vertex="1">
-          <mxGeometry height="325" width="455" x="80" y="260" as="geometry" />
+        <mxCell id="grp_rx" value="OFDM Baseband Receiver" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4FAF8;strokeColor=#5A9E8E;strokeWidth=1.15;dashed=1;dashPattern=6 4;;fontFamily=Times New Roman;fontSize=14.5;fontStyle=1;fontColor=#111827;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;spacingRight=10" vertex="1" parent="1">
+          <mxGeometry x="40" y="310" width="880" height="205" as="geometry" />
         </mxCell>
-        <mxCell id="grp_bss2" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4FAF8;strokeColor=#5A9E8E;strokeWidth=1.15;dashed=1;dashPattern=6 4;;fontFamily=Times New Roman;fontSize=13.5;fontStyle=1;fontColor=#111827;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;spacingRight=10" value="Basic Service Set 2 (BSS 2) · BSSID₂" vertex="1">
-          <mxGeometry height="325" width="455" x="585" y="260" as="geometry" />
+        <mxCell id="tx_bits" value="&lt;b&gt;Input Bits b&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;FEC &amp; Interleaver&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EBF2FA;strokeColor=#1E4E79;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="65" y="118" width="130" height="74" as="geometry" />
         </mxCell>
-        <mxCell id="ds_router" parent="1" style="shape=mxgraph.networks.router;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;;fillColor=#374151;strokeColor=#374151;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacingRight=8;html=1;whiteSpace=wrap" value="&lt;b&gt;DS Router&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;L2/L3 Backbone&lt;/font&gt;" vertex="1">
-          <mxGeometry height="52" width="72" x="450" y="76" as="geometry" />
+        <mxCell id="tx_mod" value="&lt;b&gt;M-QAM Mapper&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;Symbols X[k]&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EBF2FA;strokeColor=#1E4E79;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="238" y="118" width="140" height="74" as="geometry" />
         </mxCell>
-        <mxCell id="portal_net" parent="1" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;;fillColor=#B45309;strokeColor=#B45309;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=8;html=1;whiteSpace=wrap" value="&lt;b&gt;Portal / Internet&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;External LAN / WAN&lt;/font&gt;" vertex="1">
-          <mxGeometry height="60" width="94" x="805" y="76" as="geometry" />
+        <mxCell id="tx_sp" value="&lt;b&gt;Serial-to-Parallel&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;N Subcarriers&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EBF2FA;strokeColor=#1E4E79;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="420" y="118" width="130" height="74" as="geometry" />
         </mxCell>
-        <mxCell id="ap1" parent="1" style="shape=mxgraph.networks.wireless_hub;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;;fillColor=#1E4E79;strokeColor=#1E4E79;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacingRight=8;html=1;whiteSpace=wrap" value="&lt;b&gt;AP 1&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;Ch. 1 (2.4/5 GHz)&lt;/font&gt;" vertex="1">
-          <mxGeometry height="56" width="68" x="275" y="308" as="geometry" />
+        <mxCell id="tx_ifft" value="&lt;b&gt;N-Point IFFT&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;Freq → Time&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FDF3E7;strokeColor=#B45309;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="592" y="118" width="130" height="74" as="geometry" />
         </mxCell>
-        <mxCell id="sta1" parent="1" style="shape=mxgraph.networks.laptop;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;;fillColor=#1E4E79;strokeColor=#1E4E79;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacingTop=6;html=1;whiteSpace=wrap" value="&lt;b&gt;STA 1&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;Node 1 (Laptop)&lt;/font&gt;" vertex="1">
-          <mxGeometry height="50" width="72" x="140" y="468" as="geometry" />
+        <mxCell id="tx_cp" value="&lt;b&gt;Add CP &amp; P/S&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;Guard Interval&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EBF2FA;strokeColor=#1E4E79;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="764" y="118" width="132" height="74" as="geometry" />
         </mxCell>
-        <mxCell id="sta2" parent="1" style="shape=mxgraph.networks.mobile;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;;fillColor=#1E4E79;strokeColor=#1E4E79;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacingTop=6;html=1;whiteSpace=wrap" value="&lt;b&gt;STA 2&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;Node 2 (Phone)&lt;/font&gt;" vertex="1">
-          <mxGeometry height="62" width="44" x="425" y="462" as="geometry" />
+        <mxCell id="ch_h" value="&lt;b&gt;Multipath Channel h(t)&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;Frequency-Selective Fading&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FDF3E7;strokeColor=#B45309;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="1008" y="118" width="220" height="74" as="geometry" />
         </mxCell>
-        <mxCell id="ap2" parent="1" style="shape=mxgraph.networks.wireless_hub;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;;fillColor=#1F6F5C;strokeColor=#1F6F5C;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=8;html=1;whiteSpace=wrap" value="&lt;b&gt;AP 2&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;Ch. 6 (2.4/5 GHz)&lt;/font&gt;" vertex="1">
-          <mxGeometry height="56" width="68" x="760" y="308" as="geometry" />
+        <mxCell id="ch_sum" value="&lt;b&gt;+&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FDF3E7;strokeColor=#B45309;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=21;fontStyle=1;fontColor=#111827" vertex="1" parent="1">
+          <mxGeometry x="1090" y="266" width="56" height="56" as="geometry" />
         </mxCell>
-        <mxCell id="sta3" parent="1" style="shape=mxgraph.networks.laptop;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;;fillColor=#1F6F5C;strokeColor=#1F6F5C;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacingTop=6;html=1;whiteSpace=wrap" value="&lt;b&gt;STA 3&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;Node 3 (Device)&lt;/font&gt;" vertex="1">
-          <mxGeometry height="50" width="72" x="758" y="468" as="geometry" />
+        <mxCell id="ch_noise" value="&lt;b&gt;AWGN Noise n(t)&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;n(t) ~ CN(0, σ²)&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=1.25;dashed=1;dashPattern=5 3;fontFamily=Times New Roman;fontSize=13.5;fontColor=#1F2937;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="1008" y="398" width="220" height="72" as="geometry" />
         </mxCell>
-        <mxCell id="e_ds_portal" edge="1" parent="1" source="ds_router" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=1.25;endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;startSize=6;fontFamily=Times New Roman;fontSize=12;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.5" target="portal_net" value="">
+        <mxCell id="rx_cp" value="&lt;b&gt;Remove CP &amp; S/P&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;Time Sync&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#E8F4F0;strokeColor=#1F6F5C;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="764" y="396" width="132" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="rx_fft" value="&lt;b&gt;N-Point FFT&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;Time → Freq&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FDF3E7;strokeColor=#B45309;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="592" y="396" width="130" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="rx_eq" value="&lt;b&gt;1-Tap Equalizer&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;MMSE / ZF (Ĥ[k])&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#E8F4F0;strokeColor=#1F6F5C;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="415" y="396" width="135" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="rx_demod" value="&lt;b&gt;QAM Demapper&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;Soft LLR &amp; P/S&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#E8F4F0;strokeColor=#1F6F5C;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="235" y="396" width="140" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="rx_out" value="&lt;b&gt;FEC Decoder&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:11.5px;color:#4B5563;&quot;&gt;Output Bits b̂&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#E8F4F0;strokeColor=#1F6F5C;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="65" y="396" width="130" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tx1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=9.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="tx_bits" target="tx_mod" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_ds_portal_lbl" connectable="0" parent="e_ds_portal" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12;fontColor=#1F2937;labelBackgroundColor=#FFFFFF" value="Wired Trunk (IEEE 802.3)" vertex="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint y="-14" as="offset" />
+        <mxCell id="e_tx2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=9.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="tx_mod" target="tx_sp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tx3" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=9.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="tx_sp" target="tx_ifft" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tx4" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=9.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="tx_ifft" target="tx_cp" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tx_ch" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=2.2;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=13;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="tx_cp" target="ch_h" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tx_ch_lbl" value="x(t)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=13;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_tx_ch">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-16" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_ds_ap1" edge="1" parent="1" source="ds_router" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1F2937;strokeWidth=1.25;endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;startSize=6;fontFamily=Times New Roman;fontSize=12;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=0.3;exitDx=0;exitDy=0;exitY=1;" target="grp_bss1" value="">
-          <mxGeometry relative="1" x="0.1609" as="geometry">
+        <mxCell id="e_h_sum" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=9.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=0.5;exitDx=0;exitDy=0;exitY=1;entryX=0.5;entryDx=0;entryDy=0;entryY=0" edge="1" parent="1" source="ch_h" target="ch_sum" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n_sum" style="edgeStyle=none;rounded=0;html=1;strokeColor=#4B5563;strokeWidth=2;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=9.5;fontColor=#4B5563;labelBackgroundColor=#FFFFFF;exitX=0.5;exitDx=0;exitDy=0;exitY=0;entryX=0.5;entryDx=0;entryDy=0;entryY=1" edge="1" parent="1" source="ch_noise" target="ch_sum" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sum_rx" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=2.2;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=13;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=0;exitDx=0;exitDy=0;exitY=0.5;entryX=1;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="ch_sum" target="rx_cp" value="">
+          <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="471.6" y="192" />
-              <mxPoint x="309" y="192" />
+              <mxPoint x="946" y="294" />
+              <mxPoint x="946" y="433" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_ds_ap1_lbl" connectable="0" parent="e_ds_ap1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12;fontColor=#1F2937;labelBackgroundColor=#FFFFFF" value="Wired Backhaul" vertex="1">
-          <mxGeometry relative="1" x="0.1609" as="geometry">
-            <mxPoint x="-55" y="-12" as="offset" />
+        <mxCell id="e_sum_rx_lbl" value="y(t)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=13;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_sum_rx">
+          <mxGeometry x="-0.35" relative="1" as="geometry">
+            <mxPoint x="0" y="-16" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_ds_ap2" edge="1" parent="1" source="ds_router" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1F2937;strokeWidth=1.25;endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;startSize=6;fontFamily=Times New Roman;fontSize=12;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=0.7;exitDx=0;exitDy=0;exitY=1;" target="grp_bss2" value="">
-          <mxGeometry relative="1" x="0.1137" as="geometry">
-            <Array as="points">
-              <mxPoint x="500.4" y="192" />
-              <mxPoint x="794" y="192" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e_ds_ap2_lbl" connectable="0" parent="e_ds_ap2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12;fontColor=#1F2937;labelBackgroundColor=#FFFFFF" value="Wired Backhaul" vertex="1">
-          <mxGeometry relative="1" x="0.1137" as="geometry">
-            <mxPoint x="65" y="-12" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e_ap1_sta1" edge="1" parent="1" source="ap1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=1.25;dashed=1;dashPattern=6 3;endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;startSize=6;fontFamily=Times New Roman;fontSize=12;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=0.25;exitDx=0;exitDy=0;exitY=1;entryX=0.55;entryDx=0;entryDy=0;entryY=0" target="sta1" value="">
+        <mxCell id="e_rx1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=9.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=0;exitDx=0;exitDy=0;exitY=0.5;entryX=1;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="rx_cp" target="rx_fft" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_ap1_sta1_lbl" connectable="0" parent="e_ap1_sta1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF" value="802.11 RF" vertex="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="-46" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="e_ap1_sta2" edge="1" parent="1" source="ap1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=1.25;dashed=1;dashPattern=6 3;endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;startSize=6;fontFamily=Times New Roman;fontSize=12;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=0.75;exitDx=0;exitDy=0;exitY=1;entryX=0.45;entryDx=0;entryDy=0;entryY=0" target="sta2" value="">
+        <mxCell id="e_rx2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=0;exitDx=0;exitDy=0;exitY=0.5;entryX=1;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="rx_fft" target="rx_eq" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_ap1_sta2_lbl" connectable="0" parent="e_ap1_sta2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF" value="802.11 RF" vertex="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="46" as="offset" />
+        <mxCell id="e_rx2_lbl" value="Y[k]" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_rx2">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-16" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_ap2_sta3" edge="1" parent="1" source="ap2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=1.25;dashed=1;dashPattern=6 3;endArrow=block;endFill=1;endSize=6;startArrow=block;startFill=1;startSize=6;fontFamily=Times New Roman;fontSize=12;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=0.5;exitDx=0;exitDy=0;exitY=1;entryX=0.5;entryDx=0;entryDy=0;entryY=0" target="sta3" value="">
+        <mxCell id="e_rx3" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=0;exitDx=0;exitDy=0;exitY=0.5;entryX=1;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="rx_eq" target="rx_demod" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_ap2_sta3_lbl" connectable="0" parent="e_ap2_sta3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF" value="802.11 RF" vertex="1">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="50" as="offset" />
+        <mxCell id="e_rx3_lbl" value="X̂[k]" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_rx3">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-16" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="e_roaming" edge="1" parent="1" source="sta2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=1.25;dashed=1;dashPattern=6 3;endArrow=open;endFill=1;endSize=6;startArrow=none;fontFamily=Times New Roman;fontSize=12;fontColor=#4B5563;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.65" target="ap2" value="">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="560" y="493" />
-              <mxPoint x="560" y="344" />
-            </Array>
-          </mxGeometry>
+        <mxCell id="e_rx4" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=9.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=0;exitDx=0;exitDy=0;exitY=0.5;entryX=1;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="rx_demod" target="rx_out" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e_roaming_lbl" connectable="0" parent="e_roaming" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12;fontColor=#4B5563;labelBackgroundColor=#FFFFFF" value="ESS Roaming" vertex="1">
-          <mxGeometry relative="1" x="0.55" as="geometry">
-            <mxPoint y="-14" as="offset" />
-          </mxGeometry>
+        <mxCell id="t_eq" value="&lt;b&gt;Subcarrier Input–Output Model:&lt;/b&gt;   Y[k] = H[k] · X[k] + W[k],   k = 0, 1, …, N−1   (ICI-Free when L&lt;sub&gt;CP&lt;/sub&gt; ≥ L&lt;sub&gt;ch&lt;/sub&gt;)" style="text;html=1;whiteSpace=wrap;fillColor=#F5F8FC;strokeColor=#CBD5E1;fontFamily=Times New Roman;fontSize=13.5;fontStyle=0;fontColor=#1E4E79;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="180" y="538" width="940" height="36" as="geometry" />
         </mxCell>
-        <mxCell id="t_caption" parent="1" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Times New Roman;fontSize=13;fontStyle=0;fontColor=#111827;align=center;verticalAlign=middle" value="Fig. 1. IEEE 802.11 WLAN Architecture with Two Basic Service Sets (BSS 1, BSS 2), Two Access Points (AP 1, AP 2), and Three Wireless Nodes (STA 1–STA 3)." vertex="1">
-          <mxGeometry height="34" width="1020" x="50" y="626" as="geometry" />
+        <mxCell id="t_caption" value="Fig. 5. Baseband OFDM Transmitter, Frequency-Selective Multipath Channel with AWGN, and Receiver Signal Processing Chain." style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Times New Roman;fontSize=13.5;fontStyle=0;fontColor=#111827;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="40" y="586" width="1220" height="34" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

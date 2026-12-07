@@ -24,6 +24,22 @@ Instead of relying on browser extensions or external LLM API keys, your AI agent
 
 ---
 
+## Showcase Gallery (Networking, 5G & Wireless Communication)
+
+All 5 benchmark diagrams below were generated directly using the **Coordinate-Precise Scene Engine**, reviewed live in `draw.io`, refined using our persistent [DIAGRAM_RULES.md](DIAGRAM_RULES.md), and exported as **zero-margin vector PDFs** (`npm run export:pdf`).
+
+| # | Diagram Topic | User Rating | Vector PDF | Editable draw.io | Scene JSON |
+| :-: | :--- | :-: | :---: | :---: | :---: |
+| 1 | **5G Standalone (SA) End-to-End Architecture** (Control Plane vs User Plane, N1–N11) | **10 / 10** | [PDF](showcase/01-5g-sa-architecture.pdf) | [.drawio](showcase/01-5g-sa-architecture.drawio) | [.json](showcase/01-5g-sa-architecture.scene.json) |
+| 2 | **RIS-Assisted 5G/6G Wireless System** (3×5 Tabularised RIS Grid, MEC & CSI Loop) | **9 / 10** | [PDF](showcase/02-ris-6g-wireless.pdf) | [.drawio](showcase/02-ris-6g-wireless.drawio) | [.json](showcase/02-ris-6g-wireless.scene.json) |
+| 3 | **Multi-Hop Enterprise LAN/WAN Routing Topology** (Switches, Routers, Firewall, DB) | **9 / 10** | [PDF](showcase/03-enterprise-routing.pdf) | [.drawio](showcase/03-enterprise-routing.drawio) | [.json](showcase/03-enterprise-routing.scene.json) |
+| 4 | **5G End-to-End Network Slicing** (Isolated eMBB, URLLC & mMTC Slices + MANO) | **8.5 / 10** | [PDF](showcase/04-5g-network-slicing.pdf) | [.drawio](showcase/04-5g-network-slicing.drawio) | [.json](showcase/04-5g-network-slicing.scene.json) |
+| 5 | **OFDM Baseband Transmitter–Channel–Receiver Chain** (IFFT/CP, Multipath + AWGN, FFT/EQ) | **9 / 10** | [PDF](showcase/05-ofdm-transceiver-chain.pdf) | [.drawio](showcase/05-ofdm-transceiver-chain.drawio) | [.json](showcase/05-ofdm-transceiver-chain.scene.json) |
+
+**Average User Rating:** **9.1 / 10**
+
+---
+
 ## Project Structure
 
 ```text
@@ -95,6 +111,7 @@ This compiles `diagrams/workspace.scene.json` → `diagrams/workspace.drawio`, a
 npm start          # Start the live two-way draw.io studio at http://localhost:3456
 npm run dev        # Start with tsx watch auto-restart on server changes
 npm run compile:scene  # Compile diagrams/workspace.scene.json -> diagrams/workspace.drawio
+npm run export:pdf     # Export all showcase/*.drawio diagrams to zero-margin vector PDFs
 npm run build      # TypeScript type-check (tsc --noEmit)
 npm test           # Run Vitest unit and server integration tests
 ```

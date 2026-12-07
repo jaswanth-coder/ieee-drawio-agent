@@ -1,0 +1,146 @@
+<mxfile host="app.diagrams.net" agent="ieee-drawio-coordinate-engine" version="24.7.0">
+  <diagram id="scene-1" name="RIS-Assisted 5G/6G Wireless Communication System">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="700" math="1" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="grp_tx" value="Network Edge &amp; Transmit Side" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F5F8FC;strokeColor=#5B84B1;strokeWidth=1.15;dashed=1;dashPattern=6 4;;fontFamily=Times New Roman;fontSize=14.5;fontStyle=1;fontColor=#111827;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;spacingRight=10" vertex="1" parent="1">
+          <mxGeometry x="35" y="100" width="420" height="365" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_channel" value="Smart Radio Propagation Environment" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#FFFBF5;strokeColor=#D97706;strokeWidth=1.15;dashed=1;dashPattern=6 4;;fontFamily=Times New Roman;fontSize=14.5;fontStyle=1;fontColor=#111827;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;spacingRight=10" vertex="1" parent="1">
+          <mxGeometry x="505" y="100" width="320" height="365" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_rx" value="Receive Side" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4FAF8;strokeColor=#5A9E8E;strokeWidth=1.15;dashed=1;dashPattern=6 4;;fontFamily=Times New Roman;fontSize=14.5;fontStyle=1;fontColor=#111827;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;spacingRight=10" vertex="1" parent="1">
+          <mxGeometry x="875" y="100" width="365" height="365" as="geometry" />
+        </mxCell>
+        <mxCell id="mec" value="&lt;b&gt;MEC Controller&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;color:#4B5563;&quot;&gt;DRL Beamforming &amp;&lt;br/&gt;Phase Optimization&lt;/font&gt;" style="shape=mxgraph.networks.server;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;;fillColor=#1E4E79;strokeColor=#1E4E79;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=14;fontColor=#111827;labelPosition=left;verticalLabelPosition=middle;align=right;verticalAlign=middle;spacingRight=8;html=1;whiteSpace=wrap" vertex="1" parent="1">
+          <mxGeometry x="165" y="240" width="54" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="gnb" value="&lt;b&gt;gNB (M Antennas)&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;color:#4B5563;&quot;&gt;Transmit Vector w&lt;/font&gt;" style="shape=mxgraph.networks.radio_tower;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;;fillColor=#1E4E79;strokeColor=#1E4E79;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=14;fontColor=#111827;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacingTop=6;html=1;whiteSpace=wrap" vertex="1" parent="1">
+          <mxGeometry x="355" y="243" width="68" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_panel" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="565" y="142" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_0_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDE68A;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="574" y="151" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_0_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCD34D;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="612" y="151" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_0_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDE68A;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="650" y="151" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_0_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCD34D;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="688" y="151" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_0_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDE68A;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="726" y="151" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_1_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCD34D;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="574" y="183" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_1_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDE68A;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="612" y="183" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_1_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCD34D;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="650" y="183" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_1_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDE68A;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="688" y="183" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_1_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCD34D;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="726" y="183" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_2_0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDE68A;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="574" y="215" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_2_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCD34D;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="612" y="215" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_2_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDE68A;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="650" y="215" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_2_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCD34D;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="688" y="215" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ris_2_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDE68A;strokeColor=#B45309;strokeWidth=1.2;fontFamily=Times New Roman;fontSize=10.5;fontColor=#111827;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="726" y="215" width="32" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="obstacle" value="&lt;b&gt;Urban Obstacle / Building&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;color:#4B5563;&quot;&gt;Blocked Direct LoS (h_d ≈ 0)&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;strokeWidth=1.25;dashed=1;dashPattern=5 3;fontFamily=Times New Roman;fontSize=13.5;fontColor=#1F2937;align=center;verticalAlign=middle;spacing=4" vertex="1" parent="1">
+          <mxGeometry x="555" y="360" width="220" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="ue" value="&lt;b&gt;Mobile UE&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;color:#4B5563;&quot;&gt;Received Signal y&lt;br/&gt;SNR / Rate Max.&lt;/font&gt;" style="shape=mxgraph.networks.mobile;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;;fillColor=#1F6F5C;strokeColor=#1F6F5C;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=14;fontColor=#111827;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;spacingLeft=8;html=1;whiteSpace=wrap" vertex="1" parent="1">
+          <mxGeometry x="965" y="244" width="48" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mec_gnb" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=13;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="mec" target="gnb" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mec_gnb_lbl" value="Precoder w" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=13;fontColor=#1F2937;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_mec_gnb">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mec_ris" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=13;fontColor=#4B5563;labelBackgroundColor=#FFFFFF;exitX=0.5;exitDx=0;exitDy=0;exitY=0;entryX=0.5;entryDx=0;entryDy=0;entryY=0" edge="1" parent="1" source="mec" target="ris_panel" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="192" y="50" />
+              <mxPoint x="665" y="50" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mec_ris_lbl" value="RIS Phase Shift Control Link (θ₁, …, θₙ)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=13;fontColor=#4B5563;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_mec_ris">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gnb_ris" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=2.2;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=13;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.25;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="gnb" target="ris_panel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gnb_ris_lbl" value="Channel G" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=13;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_gnb_ris">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="-22" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ris_ue" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=2.2;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=13;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0.5;entryDx=0;entryDy=0;entryY=0" edge="1" parent="1" source="ris_panel" target="ue" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ris_ue_lbl" value="Reflected Path (h_r)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=13;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_ris_ue">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="45" y="-20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gnb_obs" style="edgeStyle=none;rounded=0;html=1;strokeColor=#6B7280;strokeWidth=1.8;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=13;fontColor=#6B7280;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.85;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="gnb" target="obstacle" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gnb_obs_lbl" value="Blocked LoS" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=13;fontColor=#6B7280;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_gnb_obs">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="-16" y="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_csi_fb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4B5563;strokeWidth=2;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;endSize=8;startArrow=none;fontFamily=Times New Roman;fontSize=13;fontColor=#4B5563;labelBackgroundColor=#FFFFFF;exitX=0.5;exitDx=0;exitDy=0;exitY=1;entryX=0.5;entryDx=0;entryDy=0;entryY=1" edge="1" parent="1" source="ue" target="mec" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="989" y="520" />
+              <mxPoint x="192" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_csi_fb_lbl" value="CSI Feedback (Ĝ, ĥ_r) &amp; Achievable Rate Reward" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=13;fontColor=#4B5563;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_csi_fb">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_ris_lbl" value="&lt;b&gt;RIS (N Passive Elements)&lt;/b&gt;&lt;br/&gt;Φ = diag(e&lt;sup&gt;jθ₁&lt;/sup&gt;, …, e&lt;sup&gt;jθₙ&lt;/sup&gt;)" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Times New Roman;fontSize=13;fontStyle=0;fontColor=#111827;align=center;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="515" y="258" width="300" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="t_eq" value="Received Signal:  y = (h&lt;sub&gt;r&lt;/sub&gt;&lt;sup&gt;H&lt;/sup&gt; Φ G + h&lt;sub&gt;d&lt;/sub&gt;&lt;sup&gt;H&lt;/sup&gt;) w s + n,   n ~ CN(0, σ²)" style="text;html=1;whiteSpace=wrap;fillColor=#F5F8FC;strokeColor=#CBD5E1;fontFamily=Times New Roman;fontSize=14;fontStyle=2;fontColor=#1E4E79;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="290" y="568" width="700" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="t_caption" value="Fig. 2. RIS-Assisted 5G/6G Wireless Communication System with Tabularised RIS Patch Array, MEC Joint Beamforming, and CSI Feedback." style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Times New Roman;fontSize=13.5;fontStyle=0;fontColor=#111827;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="35" y="624" width="1210" height="36" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

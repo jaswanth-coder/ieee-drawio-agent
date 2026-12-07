@@ -1,0 +1,116 @@
+<mxfile host="app.diagrams.net" agent="ieee-drawio-coordinate-engine" version="24.7.0">
+  <diagram id="scene-1" name="Multi-Hop Enterprise LAN/WAN Packet Routing Topology">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="680" math="1" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="grp_lan_a" value="Subnet A — Access LAN (192.168.10.0/24)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F5F8FC;strokeColor=#5B84B1;strokeWidth=1.15;dashed=1;dashPattern=6 4;;fontFamily=Times New Roman;fontSize=14;fontStyle=1;fontColor=#111827;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;spacingRight=10" vertex="1" parent="1">
+          <mxGeometry x="40" y="55" width="345" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_wan" value="Core Routing &amp; Security Transit (10.0.1.0/30)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#6B7280;strokeWidth=1.15;dashed=0;;fontFamily=Times New Roman;fontSize=14;fontStyle=1;fontColor=#111827;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;spacingRight=10" vertex="1" parent="1">
+          <mxGeometry x="435" y="55" width="450" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_lan_b" value="Subnet B — Data Center (172.16.20.0/24)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F4FAF8;strokeColor=#5A9E8E;strokeWidth=1.15;dashed=1;dashPattern=6 4;;fontFamily=Times New Roman;fontSize=14;fontStyle=1;fontColor=#111827;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;spacingRight=10" vertex="1" parent="1">
+          <mxGeometry x="935" y="55" width="325" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="host_a" value="&lt;b&gt;Host A (Laptop)&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;color:#4B5563;&quot;&gt;192.168.10.11&lt;/font&gt;" style="shape=mxgraph.networks.laptop;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;;fillColor=#1E4E79;strokeColor=#1E4E79;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacingTop=6;html=1;whiteSpace=wrap" vertex="1" parent="1">
+          <mxGeometry x="85" y="145" width="72" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="phone_a" value="&lt;b&gt;Mobile Client&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;color:#4B5563;&quot;&gt;192.168.10.12&lt;/font&gt;" style="shape=mxgraph.networks.mobile;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;;fillColor=#1E4E79;strokeColor=#1E4E79;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacingTop=6;html=1;whiteSpace=wrap" vertex="1" parent="1">
+          <mxGeometry x="98" y="362" width="46" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_a" value="&lt;b&gt;Access Switch A&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;color:#4B5563;&quot;&gt;L2 VLAN 10&lt;/font&gt;" style="shape=mxgraph.cisco.switches.workgroup_switch;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;strokeColor=#FFFFFF;;fillColor=#1E4E79;strokeColor=#FFFFFF;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacingTop=6;html=1;whiteSpace=wrap" vertex="1" parent="1">
+          <mxGeometry x="275" y="268" width="72" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="&lt;b&gt;Edge Router R1&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;color:#4B5563;&quot;&gt;GW 192.168.10.1&lt;/font&gt;" style="shape=mxgraph.cisco.routers.router;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;strokeColor=#FFFFFF;;fillColor=#374151;strokeColor=#FFFFFF;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacingTop=6;html=1;whiteSpace=wrap" vertex="1" parent="1">
+          <mxGeometry x="475" y="266" width="72" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="fw" value="&lt;b&gt;Firewall / NAT&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;color:#4B5563;&quot;&gt;Stateful ACL&lt;/font&gt;" style="shape=mxgraph.cisco.firewalls.firewall;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;strokeColor=#FFFFFF;;fillColor=#B45309;strokeColor=#FFFFFF;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=center;verticalLabelPosition=top;align=center;verticalAlign=bottom;spacingBottom=6;html=1;whiteSpace=wrap" vertex="1" parent="1">
+          <mxGeometry x="632" y="262" width="58" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="&lt;b&gt;Core Router R2&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;color:#4B5563;&quot;&gt;OSPF / BGP&lt;/font&gt;" style="shape=mxgraph.cisco.routers.router;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;strokeColor=#FFFFFF;;fillColor=#374151;strokeColor=#FFFFFF;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacingTop=6;html=1;whiteSpace=wrap" vertex="1" parent="1">
+          <mxGeometry x="772" y="266" width="72" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_b" value="&lt;b&gt;DC Switch B&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;color:#4B5563;&quot;&gt;10 Gbps L2&lt;/font&gt;" style="shape=mxgraph.cisco.switches.workgroup_switch;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;strokeColor=#FFFFFF;;fillColor=#1F6F5C;strokeColor=#FFFFFF;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacingTop=6;html=1;whiteSpace=wrap" vertex="1" parent="1">
+          <mxGeometry x="975" y="268" width="72" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_app" value="&lt;b&gt;App Server&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;color:#4B5563;&quot;&gt;172.16.20.50&lt;/font&gt;" style="shape=mxgraph.networks.server;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;;fillColor=#1F6F5C;strokeColor=#1F6F5C;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacingTop=6;html=1;whiteSpace=wrap" vertex="1" parent="1">
+          <mxGeometry x="1158" y="140" width="54" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_db" value="&lt;b&gt;Database&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:12px;color:#4B5563;&quot;&gt;172.16.20.51&lt;/font&gt;" style="shape=mxgraph.cisco.storage.relational_database;sketch=0;html=1;pointerEvents=1;dashed=0;outlineConnect=0;aspect=fixed;strokeColor=#FFFFFF;;fillColor=#1F6F5C;strokeColor=#FFFFFF;strokeWidth=1.25;fontFamily=Times New Roman;fontSize=13.5;fontColor=#111827;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;spacingTop=6;html=1;whiteSpace=wrap" vertex="1" parent="1">
+          <mxGeometry x="1154" y="355" width="62" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ha_swa" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.25" edge="1" parent="1" source="host_a" target="sw_a" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ha_swa_lbl" value="1G Eth" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_ha_swa">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="16" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_pa_swa" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1D4ED8;strokeWidth=2;dashed=1;dashPattern=6 4;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Times New Roman;fontSize=12.5;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.75" edge="1" parent="1" source="phone_a" target="sw_a" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pa_swa_lbl" value="Wi-Fi" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12.5;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_pa_swa">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="14" y="18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_swa_r1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="sw_a" target="r1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_swa_r1_lbl" value="802.1Q Trunk" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_swa_r1">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_r1_fw" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="r1" target="fw" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r1_fw_lbl" value="NAT" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_r1_fw">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_fw_r2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="fw" target="r2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fw_r2_lbl" value="WAN" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_fw_r2">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_r2_swb" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.5;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="r2" target="sw_b" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r2_swb_lbl" value="10G Fiber" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_r2_swb">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_swb_app" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.25;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="sw_b" target="srv_app" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_swb_app_lbl" value="HTTPS" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_swb_app">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="-14" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_swb_db" style="edgeStyle=none;rounded=0;html=1;strokeColor=#1F2937;strokeWidth=2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF;exitX=1;exitDx=0;exitDy=0;exitY=0.75;entryX=0;entryDx=0;entryDy=0;entryY=0.5" edge="1" parent="1" source="sw_b" target="srv_db" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_swb_db_lbl" value="SQL" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Times New Roman;fontSize=12.5;fontColor=#1F2937;labelBackgroundColor=#FFFFFF" vertex="1" connectable="0" parent="e_swb_db">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="-12" y="18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_pkt" value="&lt;b&gt;End-to-End Packet Flow:&lt;/b&gt;  L2 Frame (Hop-by-Hop MAC)  →  L3 IP Routing (NAT, TTL−1, OSPF)  →  L4/L7 Session (TCP / TLS)" style="text;html=1;whiteSpace=wrap;fillColor=#F5F8FC;strokeColor=#CBD5E1;fontFamily=Times New Roman;fontSize=13.5;fontStyle=0;fontColor=#1E4E79;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="160" y="568" width="980" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="t_caption" value="Fig. 3. Multi-Hop Enterprise LAN/WAN Packet Routing Topology across Access Subnet A, Firewall/Router Core, and Data Center Subnet B." style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;fontFamily=Times New Roman;fontSize=13.5;fontStyle=0;fontColor=#111827;align=center;verticalAlign=middle" vertex="1" parent="1">
+          <mxGeometry x="40" y="620" width="1220" height="34" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
