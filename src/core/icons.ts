@@ -410,7 +410,7 @@ export const ICON_CATALOG: DrawioIconSpec[] = [
   },
 ];
 
-const ICON_BY_ID = new Map<string, DrawioIconSpec>(
+export const ICON_BY_ID = new Map<string, DrawioIconSpec>(
   ICON_CATALOG.map((icon) => [icon.id, icon])
 );
 

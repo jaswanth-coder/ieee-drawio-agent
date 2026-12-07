@@ -1,83 +1,98 @@
 const drawioFrame = document.getElementById("drawioFrame");
-const statusPill = document.getElementById("statusPill");
-const promptInput = document.getElementById("promptInput");
-const themeSelect = document.getElementById("themeSelect");
-const columnSelect = document.getElementById("columnSelect");
-const generateBtn = document.getElementById("generateBtn");
-const refineSection = document.getElementById("refineSection");
-const refineInput = document.getElementById("refineInput");
-const refineBtn = document.getElementById("refineBtn");
-const critiqueBtn = document.getElementById("critiqueBtn");
-const downloadXmlBtn = document.getElementById("downloadXmlBtn");
-const traceList = document.getElementById("traceList");
-const metricsBadge = document.getElementById("metricsBadge");
-const criticSection = document.getElementById("criticSection");
-const criticScore = document.getElementById("criticScore");
-const criticList = document.getElementById("criticList");
-const apiKeyInput = document.getElementById("apiKeyInput");
-const modelSelect = document.getElementById("modelSelect");
-const saveSettingsBtn = document.getElementById("saveSettingsBtn");
+const syncPill = document.getElementById("syncPill");
+const reloadBtn = document.getElementById("reloadBtn");
+const snapshotBtn = document.getElementById("snapshotBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+const saveBtn = document.getElementById("saveBtn");
 
 let drawioReady = false;
-let currentIr = null;
 let currentXml = "";
-let pendingXmlToLoad = null;
-let pendingExportResolve = null;
+let autosaveTimer = null;
 
-// Restore saved settings
-apiKeyInput.value = localStorage.getItem("ieee_gemini_key") || "";
-modelSelect.value = localStorage.getItem("ieee_gemini_model") || "gemini-2.5-flash";
-
-saveSettingsBtn.addEventListener("click", () => {
-  localStorage.setItem("ieee_gemini_key", apiKeyInput.value.trim());
-  localStorage.setItem("ieee_gemini_model", modelSelect.value);
-  saveSettingsBtn.textContent = "Saved!";
-  setTimeout(() => (saveSettingsBtn.textContent = "Save Settings"), 1200);
-});
-
-// Preset chips
-document.querySelectorAll(".chip").forEach((chip) => {
-  chip.addEventListener("click", () => {
-    promptInput.value = chip.dataset.prompt || "";
-    promptInput.focus();
-  });
-});
-
-// Check backend health
-async function checkHealth() {
-  try {
-    const res = await fetch("/api/health");
-    const data = await res.json();
-    const hasKey = data.hasServerGeminiKey || Boolean(apiKeyInput.value.trim());
-    statusPill.textContent = hasKey ? "Gemini Ready" : "Demo + Key Ready";
-    statusPill.classList.add("ready");
-  } catch {
-    statusPill.textContent = "Server Offline";
-  }
+function setStatus(text, tone = "ok") {
+  syncPill.textContent = text;
+  syncPill.className = `sync-pill ${tone}`;
 }
-checkHealth();
 
-// ── Official draw.io Embed postMessage Protocol ──────────────────────────────
 function postToDrawio(msg) {
-  if (!drawioFrame.contentWindow) return;
+  if (!drawioFrame?.contentWindow) return;
   drawioFrame.contentWindow.postMessage(JSON.stringify(msg), "*");
 }
 
-function loadXmlIntoDrawio(xml) {
+function loadXmlIntoCanvas(xml) {
+  if (!xml || typeof xml !== "string" || !xml.includes("<mx")) return;
   currentXml = xml;
-  if (!drawioReady) {
-    pendingXmlToLoad = xml;
-    return;
-  }
+  if (!drawioReady) return;
   postToDrawio({
     action: "load",
-    autosave: 1,
     xml,
+    autosave: 1,
   });
 }
 
+function requestPngSnapshot() {
+  if (!drawioReady) return;
+  setStatus("Saving preview PNG…", "busy");
+  postToDrawio({
+    action: "export",
+    format: "xmlpng",
+    scale: 2,
+    border: 16,
+    background: "#ffffff",
+  });
+}
+
+async function fetchWorkspaceAndLoad() {
+  setStatus("Loading workspace…", "busy");
+  try {
+    const res = await fetch("/api/workspace");
+    const data = await res.json();
+    if (!data.ok || !data.xml) throw new Error(data.error || "Failed to load workspace");
+    loadXmlIntoCanvas(data.xml);
+    setStatus("Live Synced", "ok");
+  } catch (err) {
+    setStatus(`Load failed: ${err.message}`, "err");
+  }
+}
+
+async function saveXmlToDisk(xml) {
+  if (!xml || typeof xml !== "string" || !xml.includes("<mx")) return;
+  currentXml = xml;
+  setStatus("Saving…", "busy");
+  try {
+    const res = await fetch("/api/workspace", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ xml }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Save failed");
+    setStatus("Saved to disk", "ok");
+  } catch (err) {
+    setStatus(`Save error: ${err.message}`, "err");
+  }
+}
+
+async function uploadSnapshotPng(dataUrl) {
+  try {
+    const res = await fetch("/api/workspace/snapshot", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pngBase64: dataUrl }),
+    });
+    if (res.ok) {
+      setStatus("Preview PNG saved", "ok");
+    } else {
+      setStatus("Preview save failed", "err");
+    }
+  } catch {
+    setStatus("Preview save failed", "err");
+  }
+}
+
+// ── Official draw.io Embed postMessage Protocol ──────────────────────────────
 window.addEventListener("message", (event) => {
-  if (typeof event.data !== "string" || !event.data.startsWith("{")) return;
+  if (!event.data || typeof event.data !== "string") return;
   let msg;
   try {
     msg = JSON.parse(event.data);
@@ -89,207 +104,97 @@ window.addEventListener("message", (event) => {
     postToDrawio({
       action: "configure",
       config: {
-        defaultFonts: ["Times New Roman", "Arial", "Helvetica"],
-        mathEnabled: true,
-        compressXml: false,
+        defaultFonts: ["Times New Roman", "Arial", "Helvetica", "Courier New"],
+        css: ".geStatusAlert { display: none !important; }",
       },
     });
-  } else if (msg.event === "init") {
-    drawioReady = true;
-    if (pendingXmlToLoad) {
-      loadXmlIntoDrawio(pendingXmlToLoad);
-      pendingXmlToLoad = null;
-    } else {
-      // Load an empty clean white page so draw.io exits the splash spinner
-      postToDrawio({
-        action: "load",
-        autosave: 1,
-        xml: `<mxfile><diagram name="IEEE System Model"><mxGraphModel math="1" grid="1" gridSize="10" page="1" pageWidth="840" pageHeight="480"><root><mxCell id="0"/><mxCell id="1" parent="0"/></root></mxGraphModel></diagram></mxfile>`,
-      });
-    }
-  } else if (msg.event === "autosave" || msg.event === "save") {
-    if (msg.xml) {
-      currentXml = msg.xml;
-    }
-  } else if (msg.event === "export") {
-    if (pendingExportResolve && msg.data) {
-      pendingExportResolve(msg.data);
-      pendingExportResolve = null;
-    }
-  }
-});
-
-function requestPngExportFromDrawio() {
-  return new Promise((resolve, reject) => {
-    if (!drawioReady) {
-      reject(new Error("draw.io editor is not ready yet."));
-      return;
-    }
-    pendingExportResolve = resolve;
-    postToDrawio({
-      action: "export",
-      format: "png",
-      scale: 2,
-      border: 16,
-      background: "#ffffff",
-    });
-    setTimeout(() => {
-      if (pendingExportResolve) {
-        pendingExportResolve = null;
-        reject(new Error("Timed out waiting for PNG export from draw.io."));
-      }
-    }, 10000);
-  });
-}
-
-// ── UI Rendering Helpers ─────────────────────────────────────────────────────
-function renderTrace(steps) {
-  traceList.innerHTML = "";
-  for (const s of steps) {
-    const li = document.createElement("li");
-    li.className = "trace-item";
-    const badge = document.createElement("span");
-    badge.className = `trace-stage ${s.stage}`;
-    badge.textContent = s.stage;
-    const text = document.createElement("span");
-    text.textContent = s.message;
-    li.appendChild(badge);
-    li.appendChild(text);
-    traceList.appendChild(li);
-  }
-}
-
-function applyGenerationResult(data) {
-  currentIr = data.ir;
-  renderTrace(data.steps || []);
-  metricsBadge.textContent = `${data.layout.nodeCount} nodes · ${data.layout.edgeCount} edges · ${data.layout.width}×${data.layout.height}`;
-  refineSection.classList.remove("hidden");
-  loadXmlIntoDrawio(data.xml);
-}
-
-// ── Generate Handler ─────────────────────────────────────────────────────────
-generateBtn.addEventListener("click", async () => {
-  const prompt = promptInput.value.trim();
-  if (!prompt) {
-    promptInput.focus();
     return;
   }
 
-  generateBtn.disabled = true;
-  generateBtn.textContent = "Agent designing IEEE diagram…";
-  criticSection.classList.add("hidden");
-  renderTrace([{ stage: "planner", message: "Starting IEEE diagram agent pipeline..." }]);
-
-  try {
-    const res = await fetch("/api/generate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        prompt,
-        theme: themeSelect.value,
-        columnMode: columnSelect.value,
-        apiKey: apiKeyInput.value.trim() || undefined,
-        model: modelSelect.value,
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Generation failed");
-    applyGenerationResult(data);
-  } catch (err) {
-    renderTrace([{ stage: "error", message: err.message || String(err) }]);
-  } finally {
-    generateBtn.disabled = false;
-    generateBtn.textContent = "Generate IEEE Diagram";
+  if (msg.event === "init") {
+    drawioReady = true;
+    fetchWorkspaceAndLoad();
+    return;
   }
-});
 
-// ── Refine Handler ───────────────────────────────────────────────────────────
-refineBtn.addEventListener("click", async () => {
-  const instruction = refineInput.value.trim();
-  if (!instruction || !currentIr) return;
-
-  refineBtn.disabled = true;
-  refineBtn.textContent = "Refining…";
-
-  try {
-    const res = await fetch("/api/refine", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        currentIr,
-        instruction,
-        userXmlContext: currentXml,
-        theme: themeSelect.value,
-        columnMode: columnSelect.value,
-        apiKey: apiKeyInput.value.trim() || undefined,
-        model: modelSelect.value,
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Refinement failed");
-    refineInput.value = "";
-    applyGenerationResult(data);
-  } catch (err) {
-    renderTrace([{ stage: "error", message: err.message || String(err) }]);
-  } finally {
-    refineBtn.disabled = false;
-    refineBtn.textContent = "Refine";
-  }
-});
-
-// ── Vision Critic Handler ────────────────────────────────────────────────────
-critiqueBtn.addEventListener("click", async () => {
-  if (!currentIr) return;
-  critiqueBtn.disabled = true;
-  critiqueBtn.textContent = "Exporting PNG…";
-
-  try {
-    const pngBase64 = await requestPngExportFromDrawio();
-    critiqueBtn.textContent = "Reviewing…";
-    const res = await fetch("/api/critique", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        currentIr,
-        pngBase64,
-        apiKey: apiKeyInput.value.trim() || undefined,
-        model: modelSelect.value,
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Critique failed");
-
-    criticSection.classList.remove("hidden");
-    criticScore.textContent = `Score: ${data.score}/10`;
-    criticList.innerHTML = "";
-    for (const item of data.feedback || []) {
-      const li = document.createElement("li");
-      li.className = "trace-item";
-      li.textContent = `• ${item}`;
-      criticList.appendChild(li);
+  if (msg.event === "save") {
+    if (msg.xml) {
+      if (autosaveTimer) clearTimeout(autosaveTimer);
+      saveXmlToDisk(msg.xml);
+      postToDrawio({
+        action: "status",
+        message: "Saved to diagrams/workspace.drawio",
+        modified: false,
+      });
     }
+    return;
+  }
 
-    if (data.improved) {
-      applyGenerationResult(data.improved);
+  if (msg.event === "autosave") {
+    if (msg.xml && msg.xml !== currentXml) {
+      currentXml = msg.xml;
+      if (autosaveTimer) clearTimeout(autosaveTimer);
+      autosaveTimer = setTimeout(() => {
+        saveXmlToDisk(currentXml);
+      }, 400);
     }
-  } catch (err) {
-    criticSection.classList.remove("hidden");
-    criticScore.textContent = "Error";
-    criticList.innerHTML = `<li class="trace-item">${err.message || String(err)}</li>`;
-  } finally {
-    critiqueBtn.disabled = false;
-    critiqueBtn.textContent = "Vision Critique (PNG)";
+    return;
+  }
+
+  if (msg.event === "export") {
+    if (msg.data && typeof msg.data === "string" && msg.data.startsWith("data:image/png")) {
+      uploadSnapshotPng(msg.data);
+    }
   }
 });
 
-// ── Download .drawio File ────────────────────────────────────────────────────
-downloadXmlBtn.addEventListener("click", () => {
+// ── Server-Sent Events (Instant Push when AI edits diagrams/workspace.drawio) ─
+function connectLiveEvents() {
+  const es = new EventSource("/api/workspace/events");
+  es.onmessage = (event) => {
+    try {
+      const msg = JSON.parse(event.data);
+      if (msg.type === "workspace-updated" && msg.xml && msg.xml !== currentXml) {
+        loadXmlIntoCanvas(msg.xml);
+        setStatus("Updated from AI / Disk", "ok");
+      }
+    } catch {
+      // ignore malformed event
+    }
+  };
+  es.onerror = () => {
+    setStatus("Reconnecting…", "busy");
+  };
+}
+connectLiveEvents();
+
+// ── Topbar Controls ──────────────────────────────────────────────────────────
+reloadBtn.addEventListener("click", () => {
+  fetchWorkspaceAndLoad();
+});
+
+saveBtn.addEventListener("click", () => {
+  if (currentXml) {
+    saveXmlToDisk(currentXml);
+    postToDrawio({
+      action: "status",
+      message: "Saved to diagrams/workspace.drawio",
+      modified: false,
+    });
+  }
+});
+
+snapshotBtn.addEventListener("click", () => {
+  requestPngSnapshot();
+});
+
+downloadBtn.addEventListener("click", () => {
   if (!currentXml) return;
   const blob = new Blob([currentXml], { type: "application/xml" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `${(currentIr?.title || "ieee-diagram").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.drawio`;
+  a.download = "workspace.drawio";
   a.click();
   URL.revokeObjectURL(url);
 });

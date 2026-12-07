@@ -3,151 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IEEE draw.io Agent Studio</title>
+    <title>Live Draw.io Studio — Two-Way Sync</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar" id="sidebar">
-        <header class="sidebar-header">
-          <div class="brand">
-            <span class="brand-badge">IEEE</span>
-            <div>
-              <h1>draw.io Agent Studio</h1>
-              <p class="subtitle">Publication-Grade System Model Maker</p>
-            </div>
-          </div>
-          <span class="status-pill" id="statusPill">Connecting…</span>
-        </header>
-
-        <div class="sidebar-body">
-          <!-- Settings drawer -->
-          <details class="settings-box" id="settingsBox">
-            <summary>API &amp; Model Settings</summary>
-            <div class="settings-content">
-              <label class="field-label" for="apiKeyInput">Gemini API Key (stored locally in browser)</label>
-              <input
-                type="password"
-                id="apiKeyInput"
-                class="text-input"
-                placeholder="AIza... (optional if set in .env)"
-                autocomplete="off"
-              />
-              <label class="field-label" for="modelSelect">Gemini Model</label>
-              <select id="modelSelect" class="select-input">
-                <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Accurate)</option>
-                <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Architecture)</option>
-              </select>
-              <button id="saveSettingsBtn" class="btn btn-secondary btn-sm" type="button">Save Settings</button>
-            </div>
-          </details>
-
-          <!-- Prompt input -->
-          <section class="panel-section">
-            <label class="field-label" for="promptInput">System Model Prompt</label>
-            <textarea
-              id="promptInput"
-              class="prompt-textarea"
-              rows="4"
-              placeholder="Describe your IEEE system model (e.g., RIS-assisted 6G wireless communication with MEC server, base station, mobile UEs, and CSI feedback loop)..."
-            ></textarea>
-
-            <div class="preset-chips">
-              <button class="chip" data-prompt="RIS-assisted 6G wireless communication system with MEC DRL beamforming server, gNB base station, Reconfigurable Intelligent Surface, wireless channel, mobile UE, connected V2X vehicle, and CSI feedback loop.">
-                6G RIS Wireless
-              </button>
-              <button class="chip" data-prompt="Privacy-preserving Federated Learning architecture with distributed mobile, laptop, and IoT edge clients performing local SGD, differential privacy encryption layer, central FedAvg aggregator, and global model broadcast.">
-                Federated Learning
-              </button>
-              <button class="chip" data-prompt="Retrieval-Augmented Multimodal Transformer architecture with input query encoder, vector knowledge base, dense retriever, stacked cross-attention transformer layers, residual norm, decoder head, and composite loss backpropagation.">
-                RAG Transformer
-              </button>
-              <button class="chip" data-prompt="Closed-loop Model Predictive Control (MPC) system with reference trajectory, summing junction, MPC optimizer, nonlinear physical plant, EKF state observer, and negative state feedback.">
-                MPC Control Loop
-              </button>
-            </div>
-          </section>
-
-          <!-- IEEE Style Options -->
-          <section class="panel-section grid-2">
-            <div>
-              <label class="field-label" for="themeSelect">IEEE Theme</label>
-              <select id="themeSelect" class="select-input">
-                <option value="ieee-blue-slate">IEEE Blue-Slate</option>
-                <option value="ieee-classic">IEEE Classic Navy</option>
-                <option value="ieee-okabe-ito">Okabe-Ito (Colorblind)</option>
-                <option value="ieee-monochrome">Monochrome (B&amp;W Print)</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="columnSelect">Column Width</label>
-              <select id="columnSelect" class="select-input">
-                <option value="double-column">Double-Col (7.16")</option>
-                <option value="single-column">Single-Col (3.5")</option>
-              </select>
-            </div>
-          </section>
-
-          <div class="action-row">
-            <button id="generateBtn" class="btn btn-primary" type="button">
-              Generate IEEE Diagram
-            </button>
-          </div>
-
-          <!-- Iterative Refine Section -->
-          <section class="panel-section refine-box hidden" id="refineSection">
-            <label class="field-label" for="refineInput">Iterate / Refine Current Diagram</label>
-            <div class="refine-row">
-              <input
-                type="text"
-                id="refineInput"
-                class="text-input"
-                placeholder="e.g. Switch to monochrome B&amp;W, or add an eavesdropper..."
-              />
-              <button id="refineBtn" class="btn btn-secondary" type="button">Refine</button>
-            </div>
-            <div class="secondary-actions">
-              <button id="critiqueBtn" class="btn btn-outline btn-sm" type="button">
-                Vision Critique (PNG)
-              </button>
-              <button id="downloadXmlBtn" class="btn btn-outline btn-sm" type="button">
-                Download .drawio
-              </button>
-            </div>
-          </section>
-
-          <!-- Agent Pipeline Trace -->
-          <section class="panel-section">
-            <div class="section-header">
-              <span class="field-label">Agent Pipeline Trace</span>
-              <span class="meta-badge" id="metricsBadge">Ready</span>
-            </div>
-            <ul class="trace-list" id="traceList">
-              <li class="trace-empty">Enter a prompt or pick an IEEE preset to generate an editable diagram in draw.io.</li>
-            </ul>
-          </section>
-
-          <!-- Vision Critic Output -->
-          <section class="panel-section hidden" id="criticSection">
-            <div class="section-header">
-              <span class="field-label">IEEE Visual Reviewer</span>
-              <span class="meta-badge" id="criticScore">-</span>
-            </div>
-            <ul class="trace-list" id="criticList"></ul>
-          </section>
+    <div class="live-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="badge">LIVE</span>
+          <strong class="title">draw.io Workspace</strong>
+          <code class="file-pill" id="filePill">diagrams/workspace.drawio</code>
+          <span class="sync-pill" id="syncPill">Connecting…</span>
         </div>
-      </aside>
+        <div class="topbar-right">
+          <button id="reloadBtn" class="btn" type="button" title="Reload from diagrams/workspace.drawio">
+            Reload Disk
+          </button>
+          <button id="snapshotBtn" class="btn" type="button" title="Export PNG snapshot for AI visual inspection">
+            Save Preview PNG
+          </button>
+          <button id="downloadBtn" class="btn" type="button" title="Download workspace.drawio">
+            Download .drawio
+          </button>
+          <button id="saveBtn" class="btn btn-primary" type="button" title="Save canvas edits back to disk (Ctrl+S)">
+            Save to Disk
+          </button>
+        </div>
+      </header>
 
-      <main class="canvas-pane">
+      <main class="canvas-wrap">
         <iframe
           id="drawioFrame"
-          title="draw.io Editor"
-          src="https://embed.diagrams.net/?embed=1&ui=kennedy&spin=1&proto=json&configure=1&libraries=1"
+          src="https://embed.diagrams.net/?embed=1&ui=atlas&spin=1&proto=json&configure=1&math=1&libraries=1&noExitBtn=1"
+          title="Live draw.io Editor"
           allow="clipboard-read; clipboard-write"
         ></iframe>
       </main>
     </div>
 
-    <script type="module" src="./app.js"></script>
+    <script src="./app.js" type="module"></script>
   </body>
 </html>

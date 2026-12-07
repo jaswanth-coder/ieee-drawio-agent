@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { ICON_CATALOG, resolveIconForNode, searchIcons } from "../src/core/icons.js";
-import { generateDiagram, refineDiagram } from "../src/core/agent.js";
+import { compileSceneToDrawioXml } from "../src/core/scene.js";
 import { createApp } from "../src/server/index.js";
 
 describe("Verified draw.io Icon Catalog", () => {
-  it("contains verified stencils across all IEEE domains", () => {
+  it("contains verified stencils across IEEE domains", () => {
     expect(ICON_CATALOG.length).toBeGreaterThanOrEqual(30);
     const ids = new Set(ICON_CATALOG.map((i) => i.id));
     expect(ids.size).toBe(ICON_CATALOG.length);
@@ -28,53 +28,100 @@ describe("Verified draw.io Icon Catalog", () => {
   });
 });
 
-describe("IEEE Agentic Pipeline (Layout + Compiler + Validator)", () => {
-  const benchmarks = [
-    { name: "6G RIS Wireless", prompt: "RIS-assisted 6G wireless communication with MEC server and UEs" },
-    { name: "Federated Learning", prompt: "Privacy-preserving Federated Learning with mobile clients and DP" },
-    { name: "RAG Transformer", prompt: "Retrieval-Augmented Multimodal Transformer deep learning architecture" },
-    { name: "MPC Control Loop", prompt: "Closed-loop Model Predictive Control (MPC) with nonlinear plant" },
-  ];
-
-  for (const bench of benchmarks) {
-    it(`generates valid, non-overlapping draw.io XML for ${bench.name}`, async () => {
-      const result = await generateDiagram({
-        prompt: bench.prompt,
-        theme: "ieee-blue-slate",
-        columnMode: "double-column",
-      });
-
-      expect(result.validation.passed).toBe(true);
-      expect(result.validation.issues.filter((i) => i.severity === "error")).toHaveLength(0);
-      expect(result.xml).toContain("<mxfile");
-      expect(result.xml).toContain('math="1"');
-      expect(result.xml).toContain("Times New Roman");
-      expect(result.xml).toContain("edgeStyle=orthogonalEdgeStyle");
-      expect(result.layout.nodeCount).toBeGreaterThanOrEqual(6);
-      expect(result.layout.edgeCount).toBeGreaterThanOrEqual(5);
-    });
-  }
-
-  it("supports iterative refinement (theme + direction switch)", async () => {
-    const initial = await generateDiagram({
-      prompt: "RIS-assisted 6G wireless system",
+describe("Coordinate-Precise Scene Compiler", () => {
+  it("compiles explicit coordinates, icon label placement, arrow ports, waypoints, and text placeholders", () => {
+    const xml = compileSceneToDrawioXml({
+      title: "BSS WLAN Test",
       theme: "ieee-blue-slate",
+      page: { width: 1000, height: 600, background: "#FFFFFF", math: true },
+      groups: [
+        {
+          id: "g1",
+          label: "BSS 1",
+          x: 40,
+          y: 40,
+          width: 400,
+          height: 300,
+          accent: "primary",
+          dashed: true,
+          labelAlign: "left",
+        },
+      ],
+      nodes: [
+        {
+          id: "ap1",
+          label: "AP 1",
+          sublabel: "Ch. 1",
+          x: 200,
+          y: 100,
+          width: 64,
+          height: 54,
+          role: "icon",
+          iconId: "access_point",
+          labelPlacement: "right",
+          bold: true,
+          rounded: true,
+        },
+        {
+          id: "sta1",
+          label: "STA 1",
+          x: 200,
+          y: 240,
+          width: 64,
+          height: 48,
+          role: "icon",
+          iconId: "laptop",
+          labelPlacement: "bottom",
+          rounded: true,
+        },
+      ],
+      arrows: [
+        {
+          id: "e1",
+          source: "ap1",
+          target: "sta1",
+          exitX: 0.5,
+          exitY: 1,
+          entryX: 0.5,
+          entryY: 0,
+          waypoints: [{ x: 232, y: 195 }],
+          label: "802.11 RF",
+          labelPosition: 0,
+          labelOffset: { x: 40, y: 0 },
+          kind: "wireless",
+          routing: "orthogonal",
+        },
+      ],
+      texts: [
+        {
+          id: "t1",
+          text: "Fig. 1. Test BSS Diagram",
+          x: 40,
+          y: 360,
+          width: 400,
+          height: 30,
+          fontSize: 13,
+          bold: false,
+          italic: false,
+          align: "center",
+          valign: "middle",
+        },
+      ],
     });
 
-    const refined = await refineDiagram({
-      currentIr: initial.ir,
-      instruction: "Switch to monochrome grayscale for IEEE print and make it vertical top to bottom",
-    });
-
-    expect(refined.ir.theme).toBe("ieee-monochrome");
-    expect(refined.ir.direction).toBe("DOWN");
-    expect(refined.validation.passed).toBe(true);
-    expect(refined.xml).toContain("strokeColor=#000000");
+    expect(xml).toContain("<mxfile");
+    expect(xml).toContain('math="1"');
+    expect(xml).toContain("Times New Roman");
+    expect(xml).toContain("labelPosition=right");
+    expect(xml).toContain("exitX=0.5;exitDx=0;exitDy=0;exitY=1");
+    expect(xml).toContain('<mxPoint x="232" y="195" />');
+    expect(xml).toContain("802.11 RF");
+    expect(xml).toContain("Fig. 1. Test BSS Diagram");
   });
 });
 
-describe("Express API Server", () => {
-  it("serves health, icons, themes, and generate endpoints", async () => {
+describe("Two-Way Live Workspace Express Server", () => {
+  it("serves health, icons, themes, and workspace endpoints", async () => {
     const app = createApp();
     const server = await new Promise<import("node:http").Server>((resolve) => {
       const s = app.listen(0, () => resolve(s));
@@ -87,23 +134,21 @@ describe("Express API Server", () => {
 
       const healthRes = await fetch(`${base}/api/health`);
       expect(healthRes.status).toBe(200);
-      const health = (await healthRes.json()) as { ok: boolean; iconCount: number };
+      const health = (await healthRes.json()) as { ok: boolean; mode: string; iconCount: number };
       expect(health.ok).toBe(true);
+      expect(health.mode).toBe("two-way-live-workspace");
       expect(health.iconCount).toBeGreaterThanOrEqual(30);
 
-      const genRes = await fetch(`${base}/api/generate`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          prompt: "Federated Learning privacy architecture",
-          theme: "ieee-okabe-ito",
-          columnMode: "double-column",
-        }),
-      });
-      expect(genRes.status).toBe(200);
-      const gen = (await genRes.json()) as { xml: string; validation: { passed: boolean } };
-      expect(gen.validation.passed).toBe(true);
-      expect(gen.xml).toContain("<mxGraphModel");
+      const wsRes = await fetch(`${base}/api/workspace`);
+      expect(wsRes.status).toBe(200);
+      const ws = (await wsRes.json()) as { ok: boolean; xml: string };
+      expect(ws.ok).toBe(true);
+      expect(ws.xml).toContain("<mxGraphModel");
+
+      const themesRes = await fetch(`${base}/api/themes`);
+      expect(themesRes.status).toBe(200);
+      const themes = (await themesRes.json()) as { themes: unknown[] };
+      expect(themes.themes.length).toBe(4);
     } finally {
       server.close();
     }
