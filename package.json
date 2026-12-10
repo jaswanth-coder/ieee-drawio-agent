@@ -8,6 +8,7 @@
     "start": "tsx src/server/index.ts",
     "compile:scene": "tsx scripts/compile-scene.ts",
     "export:pdf": "tsx scripts/export-pdf.ts",
+    "cli": "tsx scripts/ieee-drawio.ts",
     "build": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"

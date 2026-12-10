@@ -5,7 +5,7 @@ import { createApp } from "../src/server/index.js";
 
 describe("Verified draw.io Icon Catalog", () => {
   it("contains verified stencils across IEEE domains", () => {
-    expect(ICON_CATALOG.length).toBeGreaterThanOrEqual(30);
+    expect(ICON_CATALOG.length).toBeGreaterThanOrEqual(70);
     const ids = new Set(ICON_CATALOG.map((i) => i.id));
     expect(ids.size).toBe(ICON_CATALOG.length);
   });
@@ -15,6 +15,9 @@ describe("Verified draw.io Icon Catalog", () => {
     expect(searchIcons("database replay buffer")[0]?.id).toBe("database");
     expect(searchIcons("transformer layers")[0]?.id).toBe("layer_stack");
     expect(searchIcons("summing junction adder")[0]?.id).toBe("summing_junction");
+    expect(searchIcons("wifi 7 mlo dual band")[0]?.id).toBe("dual_mode_ap");
+    expect(searchIcons("wlan controller wlc")[0]?.id).toBe("wlan_controller");
+    expect(searchIcons("optical wdm router")[0]?.id).toBe("optical_router");
   });
 
   it("never fails on hallucinated iconId and falls back to a verified stencil", () => {

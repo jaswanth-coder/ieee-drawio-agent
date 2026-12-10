@@ -209,11 +209,13 @@ export function compileSceneToDrawioXml(input: CoordinateSceneInput): string {
               ? ["labelPosition=center", "verticalLabelPosition=top", "align=center", "verticalAlign=bottom", "spacingBottom=6"]
               : ["labelPosition=center", "verticalLabelPosition=bottom", "align=center", "verticalAlign=top", "spacingTop=6"];
       const isCiscoIcon = iconEntry.baseStyle.includes("mxgraph.cisco.");
+      const isCisco19Icon = iconEntry.baseStyle.includes("mxgraph.cisco19.");
       const iconFillColor = node.fill ?? (iconEntry.fillDriven ? swatch.iconFill : swatch.fill);
+      const iconStrokeColor = node.stroke ?? (isCisco19Icon ? "none" : isCiscoIcon ? "#FFFFFF" : stroke);
       style = [
         iconEntry.baseStyle,
         `fillColor=${iconFillColor}`,
-        `strokeColor=${node.stroke ?? (isCiscoIcon ? "#FFFFFF" : stroke)}`,
+        `strokeColor=${iconStrokeColor}`,
         `strokeWidth=${sw}`,
         `fontFamily=${theme.fontFamily}`,
         `fontSize=${fs}`,
